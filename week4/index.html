@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 4 Solver Setup Lab | MAN 4550</title>
+  <meta name="description" content="Set up a staffing model the way Excel Solver does, read the Answer Report, and test a limit.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w04/">Week 4</a></nav>
+  <p class="kicker">W4.E · Interactive lab · Ungraded</p>
+  <h1>Solver Setup Lab</h1>
+  <p class="sub">Set up the model, solve it, and read the result. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 4 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Professional Services can ask for more staff hours or a bigger budget. Which one should it ask for?</p>
+    <p>Each week, Professional Services has <strong>3,200 staff hours</strong> and a <strong>$93,300 budget</strong>. It wants the most billable revenue.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Per hour</th><th scope="col">Consultants</th><th scope="col">Analysts</th><th scope="col">Coordinators</th><th scope="col">Support</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Billing rate</th><td class="num">$95</td><td class="num">$72</td><td class="num">$58</td><td class="num">$44</td></tr>
+        <tr><th scope="row">Cost</th><td class="num">$52</td><td class="num">$38</td><td class="num">$30</td><td class="num">$22</td></tr>
+        <tr><th scope="row">Contract minimum (hours)</th><td class="num">400</td><td class="num">600</td><td class="num">300</td><td class="num">200</td></tr>
+      </tbody></table></div>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different decision: Cowford Logistics plans residential (R) and commercial (C) routes. It earns 420R + 560C, with 3R + 5C ≤ 90 driver-hours and 180R + 120C ≤ 3,600 cubic feet.</p>
+      <ol class="example-steps"><li>Set Objective: the cell with the total contribution formula. Choose Max.</li><li>By Changing Variable Cells: the two cells that hold R and C.</li><li>Constraints: hours used ≤ 90, and cargo used ≤ 3,600.</li><li>Method: Simplex LP. Then Solve.</li><li>The Answer Report shows R = 13.33, C = 10, and $11,200. Both limits are binding, with zero slack.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">Which one will the best plan use up?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="hours" aria-pressed="false">Staff hours only</button>
+      <button type="button" class="btn ghost" data-guess="budget" aria-pressed="false">The budget only</button>
+      <button type="button" class="btn ghost" data-guess="both" aria-pressed="false">Both of them</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to continue.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Set up Solver and solve</h2>
+      <p>This panel works like the Solver window in Excel. Make each choice, then select Solve. Wrong choices are useful here, so try a few.</p>
+      <p class="fine">In this worksheet, B5 to E5 hold the hours for each category. F2 is total revenue, F6 is total hours, and F7 is total cost. All three F cells are formulas.</p>
+      <div class="grid-3 solver">
+        <label for="objective">Set Objective<select id="objective"><option value="">Choose a cell</option><option value="var">C5: Analyst hours</option><option value="cost">F7: total cost</option><option value="rev">F2: total revenue</option></select></label>
+        <label for="sense">To<select id="sense"><option value="">Choose one</option><option value="min">Min</option><option value="max">Max</option></select></label>
+        <label for="cells">By Changing Variable Cells<select id="cells"><option value="">Choose cells</option><option value="rates">B2:E2, the billing rates</option><option value="hours">B5:E5, the hours</option></select></label>
+        <label for="hoursSign">Total hours, F6<select id="hoursSign"><option value="">Choose a sign</option><option value="&gt;=">≥ 3,200</option><option value="&lt;=">≤ 3,200</option></select></label>
+        <label for="budgetSign">Total cost, F7<select id="budgetSign"><option value="">Choose a sign</option><option value="&gt;=">≥ $93,300</option><option value="&lt;=">≤ $93,300</option></select></label>
+        <label for="minSign">Each category, B5:E5<select id="minSign"><option value="">Choose a sign</option><option value="&lt;=">≤ its contract minimum</option><option value="&gt;=">≥ its contract minimum</option></select></label>
+      </div>
+      <p class="actions"><button type="button" class="btn" id="solve">Solve</button></p>
+      <div class="result" id="solve-out" aria-live="polite"><p>Make all six choices, then select Solve.</p></div>
+      <div id="report" hidden>
+        <h3>Answer Report</h3>
+        <div class="table-wrap"><table id="vars"></table></div>
+        <div class="table-wrap"><table id="cons"></table></div>
+        <h3>Change a limit and solve again</h3>
+        <div class="grid-3 sliders" id="sliders"></div>
+        <p class="actions"><button type="button" class="btn ghost" id="reset">Reset to the stated limits</button></p>
+        <div class="result" id="verdict" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Predict each answer. Then use the lab to check, and open the explanation.</p>
+      <ol>
+        <li>Turn the budget sign to ≥ and solve. What happens to the plan?
+          <details><summary>Explain</summary><p>The model now has no cap on spending. It puts 2,100 hours into Consultants and costs $145,400, far over budget. Solver reports a best plan for the model you gave it, even when the model is wrong.</p></details></li>
+        <li>Use the correct setup. Late equipment deliveries cut the real hours to 3,050. What is used up now?
+          <details><summary>Explain</summary><p>Both limits. The plan drops to $179,450. That is only $550 less, but the advice changes. Hours were not worth adding at 3,200. At 3,050, they are.</p></details></li>
+        <li>Reset. Raise the budget by $1,000. What is each extra dollar worth?
+          <details><summary>Explain</summary><p>Revenue rises by $2,000, so each dollar adds $2.00. That is a shadow price, and Week 5 covers it in detail.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>CFO Damar Okoye can support one request from Professional Services. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"At the stated 3,200 hours, we should ask for ___, because ___ is used up. Before we ask, I would check whether ___ is the real number, because the advice changes if it is ___."</p>
+    </section>
+  </div>
+
+  <p class="actions"><a class="btn ghost" href="../weeks/w04/">Back to Week 4</a> <a class="btn ghost" href="../weeks/w04/recap/">Week 4 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
+</html>
