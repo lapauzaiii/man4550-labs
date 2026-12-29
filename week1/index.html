@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 1 Break-Even Lab | MAN 4550</title>
+  <meta name="description" content="Lease or buy a delivery van: predict, then move one number at a time and watch where the two profit lines cross.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w01/">Week 1</a></nav>
+  <p class="kicker">W1.E · Interactive lab · Ungraded</p>
+  <h1>Break-Even Lab</h1>
+  <p class="sub">Lease or buy? Find the volume where the answer changes. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 1 Recap has the same formulas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Cowford Logistics expects about 5,000 deliveries a month. Should it lease the van or buy it, and what would change your answer?</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Per month</th><th scope="col">Option A: lease</th><th scope="col">Option B: buy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fixed cost</th><td class="num">$2,400</td><td class="num">$4,800</td></tr>
+        <tr><th scope="row">Cost per delivery</th><td class="num">$0.38</td><td class="num">$0.22</td></tr>
+        <tr><th scope="row">Revenue per delivery</th><td class="num">$1.85</td><td class="num">$1.85</td></tr>
+      </tbody></table></div>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different decision: a Cowford Properties garage compares two payment systems. Both collect $5.00 per stay.</p>
+      <ol class="example-steps">
+        <li>System M: $1,500 a month plus $1.10 per stay. System N: $4,500 a month plus $0.50 per stay.</li>
+        <li>System N's extra fixed cost is $4,500 − $1,500 = $3,000.</li>
+        <li>System N saves $1.10 − $0.50 = $0.60 on every stay.</li>
+        <li>The lines cross at $3,000 ÷ $0.60 = 5,000 stays a month.</li>
+        <li>Below 5,000 stays, choose M. Above 5,000, choose N.</li>
+      </ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">At 5,000 deliveries a month, which van earns more?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="A" aria-pressed="false">Lease (A)</button>
+      <button type="button" class="btn ghost" data-guess="B" aria-pressed="false">Buy (B)</button>
+      <button type="button" class="btn ghost" data-guess="tie" aria-pressed="false">About the same</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to open the lab.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Change one number at a time</h2>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <p class="actions"><button type="button" class="btn ghost" id="reset">Reset to the Cowford numbers</button></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <div class="table-wrap"><table id="numbers"></table></div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. See where the lines cross</h2>
+      <svg class="chart" id="chart" role="img" aria-labelledby="chartNote"></svg>
+      <p class="fine" id="chartNote"></p>
+      <h3 id="gapTitle">The gap between them</h3>
+      <p>The two lines run close together. This chart shows only the difference.</p>
+      <svg class="chart" id="gap" role="img" aria-labelledby="gapTitle gapNote"></svg>
+      <p class="fine" id="gapNote"></p>
+    </section>
+    <section class="panel" aria-labelledby="p4">
+      <h2 id="p4">4. Test your thinking</h2>
+      <p>Predict each answer. Then use the sliders to check, and open the explanation.</p>
+      <ol>
+        <li>Raise the volume to 20,000. Which van wins now?
+          <details><summary>Explain</summary><p>Buying wins. Above 15,000 deliveries, the $0.16 saved on each delivery more than covers the extra $2,400 a month.</p></details></li>
+        <li>Reset. Lower the revenue per delivery to $1.60. Does the crossing point move?
+          <details><summary>Explain</summary><p>No. Both vans lose the same $0.25 per delivery, so the gap between them does not change. Both break-even points do rise.</p></details></li>
+        <li>Reset. Lower the purchased van's fixed cost to $3,600. Where do the lines cross?
+          <details><summary>Explain</summary><p>At 7,500. The extra fixed cost is cut in half, from $2,400 to $1,200, so half the volume covers it.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p5">
+      <h2 id="p5">5. Make a recommendation</h2>
+      <p>CFO Damar Okoye has one minute. Prepare your answer out loud, with the number that supports it. Be ready to defend it when we meet. There is nothing to type or submit.</p>
+      <p class="starter">"Logistics should ___ the van, because at 5,000 deliveries a month ___. I would change my mind if ___."</p>
+    </section>
+  </div>
+  <p class="actions"><a class="btn ghost" href="../weeks/w01/">Back to Week 1</a> <a class="btn ghost" href="../weeks/w01/recap/">Week 1 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
+</html>
