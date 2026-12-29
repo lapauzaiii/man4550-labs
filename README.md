@@ -17,10 +17,9 @@ tracks. AI assignments and transcript submissions are retired.
 | 5 | `week5/` | Sensitivity Lab: what extra staff hours are worth |
 | 6 | `week6/` | Portfolio Lab: Logistics equipment packages; the older `week6/w6d-cowford-properties-solver.html` stays at its address |
 | 7 | `week7/` | Midterm Practice, 52 questions; `midterm-prep/` redirects here |
-| 8 | `week8/` | Transportation and transshipment |
-| 9 | `week9/` | Properties renovation: editable activity network and schedule |
-| 10 | `week10/` | Verified Logistics PERT network and beta-PERT simulation |
-| 10 | `week10/lesson/` | Self-paced lesson replacing the class session: variance, deadline probability, commitment dates, board message |
+| 8 | `week8/` | Network Lab: how much Baymeadows cross-dock space to lease |
+| 9 | `week9/` | Project Schedule Lab: an office renovation, critical path, and the cheapest way to finish sooner |
+| 10 | `week10/` | Promise Date Lab: chance of finishing on time by formula and by 5,000 simulated runs; `week10/lesson/` redirects to the Week 10 page |
 | 11 | `week11/` | Simple regression: guided forecast and editable classroom sample |
 | 12 | `week12/` | Multiple regression: price a lease with Model B, build Models A to C, residuals, plain-English cards |
 | 13 | `week13/` | Canonical warehouse payoff table, EMV, EVPI, regret and tree rollback |
@@ -28,8 +27,8 @@ tracks. AI assignments and transcript submissions are retired.
 
 Every hosted lab includes shared Cowford navigation. Earlier URLs, including
 version query strings and `week6/w6d-cowford-properties-solver.html`, remain valid.
-Weeks 1-7 use the Spring 2027 design (`styles/course.css`, `styles/lab.css`). The
-Fall 2026 versions of Weeks 5-7 are kept in `archive/fall-2026/`.
+Weeks 1-10 use the Spring 2027 design (`styles/course.css`, `styles/lab.css`). The
+Fall 2026 versions of Weeks 5-10 are kept in `archive/fall-2026/`.
 
 Week pages, class decks, and recaps are generated. Edit `content/wNN.md`, then run
 `node tools/build-weeks.mjs`. The build stops if a page holds instructor-only text.
@@ -38,7 +37,7 @@ Week pages, class decks, and recaps are generated. Edit `content/wNN.md`, then r
 
 - PERT baseline: expected duration `56/3` weeks, critical path A-B-C-G-H-I,
   variance `1.5`, SD `sqrt(1.5)`, P(T <= 20) `0.8618485413` (rounded `.862`).
-- Week 9 relabels the same numeric network for a Properties renovation.
+- Week 9 lab: 16 weeks, critical path A-B-C-F-G-H; 14 weeks costs $7K at least, 13 weeks $11K.
 - Week 10 simulation uses independent bounded beta-PERT distributions with
   shape weight 4 and recomputes paths each trial. These activity variances can
   differ from textbook PERT approximations. Fixed seeds reproduce samples.
@@ -61,7 +60,7 @@ Week pages, class decks, and recaps are generated. Edit `content/wNN.md`, then r
 ### Maintenance and Verification
 
 Shared identity is in `assets/css/cowford.css` and `assets/js/cowford-nav.js`.
-Weeks 9-14 share `assets/js/models.js` and `assets/js/labs.js`; week pages only
+Weeks 11-14, and the archived Weeks 9-10, share `assets/js/models.js` and `assets/js/labs.js`; week pages only
 declare their topic and week. Vendored jStat 1.9.6 supplies QR least squares,
 distribution functions, and inferential statistics; its MIT license is included
 in `assets/vendor/jstat-LICENSE`. All runtime assets are local to the repository.
@@ -73,7 +72,7 @@ Browser checks use an ephemeral local server and verify interactions, routes,
 chart pixels, and desktop/mobile overflow. They save QA screenshots to the
 system temporary directory, not the published site.
 
-The Canvas iframe pattern below also applies to Weeks 9-14: replace the week
+The Canvas iframe pattern below also applies to Weeks 11-14: replace the week
 route and provide a descriptive `title`. Allow vertical scrolling for the
 longer editable regression labs. Do not copy faculty-only answer keys or talk
 tracks into a student-facing module.
