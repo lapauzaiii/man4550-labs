@@ -32,3 +32,10 @@ test('Weeks 8 to 10 pages have no retired or Fall wording, and old addresses sti
   for (const w of ['08', '09', '10']) assert.doesNotMatch(read(`content/w${w}.md`), /Honorlock|AI Lab|Fall 2026|November|Bakery/);
   assert.match(read('week10/lesson/index.html'), /weeks\/w10\//);
 });
+test('Practice setups in the content reach the week pages', () => {
+  for (const f of fs.readdirSync(path.join(__dirname, '../content')).filter(x => /^w\d\d\.md$/.test(x))) {
+    const after = read(`content/${f}`).split(/^### Practice.*$/m)[1]; if (!after) continue;
+    const setup = after.split(/^\*\*Q1\.\*\*/m)[0].trim(); if (!setup) continue;
+    assert.match(read(`weeks/${f.slice(0, 3)}/index.html`), /class="practice-setup"/, f);
+  }
+});
