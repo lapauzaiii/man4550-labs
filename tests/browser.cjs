@@ -46,7 +46,7 @@ const http = require("node:http");
     errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const go = async (w) => {
-    await page.goto(base + "/week" + w + "/");
+    await page.goto(base + "/archive/fall-2026/week" + w + "/");
     try {
       await page.waitForSelector(".cf-nav", { timeout: 5000 });
     } catch (e) {
@@ -59,7 +59,7 @@ const http = require("node:http");
       el.dispatchEvent(new Event("input", { bubbles: true }));
     }, v);
   const text = async (id) => page.locator("#" + id).innerText();
-  for (const w of [11, 12, 13, 14]) {
+  for (const w of [9, 10, 11, 12, 13, 14]) {
     await go(w);
     assert.equal(await page.locator(".cf-nav").count(), 1);
     const links = await page

@@ -1,27 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>W14.E - Cowford Capital Allocation</title>
-    <link rel="stylesheet" href="../assets/css/cowford.css" />
-    <script defer src="../assets/vendor/jstat.min.js"></script>
-    <script defer src="../assets/js/models.js"></script>
-    <script defer src="../assets/js/cowford-nav.js"></script>
-    <script defer src="../assets/js/labs.js"></script>
-  </head>
-  <body data-week="14">
-    <main class="cf-main">
-      <header class="cf-head">
-        <p class="cf-kicker">Cowford Holdings / W14.E</p>
-        <h1>Capital Allocation</h1>
-        <p class="cf-muted">
-          Choose a feasible portfolio and examine how schedule risk changes the
-          value of the investment.
-        </p>
-      </header>
-      <div id="lab"></div>
-      <noscript>This interactive lab requires JavaScript.</noscript>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 14 Board Decision Lab | MAN 4550</title>
+  <meta name="description" content="Choose which projects to fund under one budget, and test what would change the answer.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w14/">Week 14</a></nav>
+  <p class="kicker">W14.E · Interactive lab · Ungraded</p>
+  <h1>Board Decision Lab</h1>
+  <p class="sub">One budget, three divisions, and one recommendation to defend. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 14 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Which projects should the board fund, and what could change your mind?</p>
+    <p>The board has <strong>$2,400K</strong>. Each project is funded in full or not at all. If the warehouse is late, Cowford loses a contract worth <strong>$1,020K</strong>. The chance of being on time is about <strong>86%</strong>. This lab uses whole percentages, so its values can differ a little from the reading.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Project</th><th scope="col">Cost</th><th scope="col">NPV</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Logistics warehouse</th><td class="num">$950K</td><td class="num">$430K</td></tr>
+        <tr><th scope="row">Properties renovation</th><td class="num">$880K</td><td class="num">$355K</td></tr>
+        <tr><th scope="row">Professional Services growth</th><td class="num">$620K</td><td class="num">$240K</td></tr>
+      </tbody></table></div>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different budget: a school has $50K. New lights cost $30K and are worth $45K. A lab costs $35K and is worth $55K. Books cost $15K and are worth $18K.</p>
+      <ol class="example-steps"><li>Lights and lab cost $65K. They do not fit.</li><li>Lights and books cost $45K and are worth $63K.</li><li>Lab and books cost $50K and are worth $73K. This set wins.</li><li>If the lab has a 30% chance of losing a $40K grant, it falls to $61K. Now lights and books win.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">Suppose the chance of being on time falls to 75%. Which set is best?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="LP" aria-pressed="false">Logistics and Properties</button>
+      <button type="button" class="btn ghost" data-guess="LS" aria-pressed="false">Logistics and Professional Services</button>
+      <button type="button" class="btn ghost" data-guess="PS" aria-pressed="false">Properties and Professional Services</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to continue.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Test the recommendation</h2>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <p class="actions"><button type="button" class="btn ghost" id="reset">Reset</button></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <h3 id="gt">When does the answer flip?</h3>
+      <svg class="chart" id="chart" role="img" aria-labelledby="gt chartNote"></svg>
+      <p class="fine" id="chartNote"></p>
+      <h3>All eight sets</h3>
+      <div class="table-wrap"><table id="sets"></table></div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Reset first. Predict each answer. Then use the sliders to check, and open the explanation.</p>
+      <ol>
+        <li>Lower the chance of being on time, one point at a time. Where does the best set change?
+          <details><summary>Explain</summary><p>Between 82% and 81%. Below that, Properties and Professional Services win, because neither one depends on the warehouse.</p></details></li>
+        <li>Reset. Raise the budget by $50K. What happens?
+          <details><summary>Explain</summary><p>All three projects fit, and the value rises by $240K. A small increase made a much better set possible.</p></details></li>
+        <li>Reset. The budget is cut to $1,600K. Which set is best at 86%? What about 100%?
+          <details><summary>Explain</summary><p>At 86%, Properties and Professional Services. At 100%, Logistics and Professional Services. The answer flips at about 92%, so with a small budget the schedule matters even more.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>You have two minutes with the board. Start with the decision. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"Fund ___ and ___. After schedule risk, they add about $___K, which is $___K more than the next best set. The choice holds if ___. The one thing I would ask the board to do now is ___."</p>
+    </section>
+  </div>
+
+  <p class="actions"><a class="btn ghost" href="../weeks/w14/">Back to Week 14</a> <a class="btn ghost" href="../weeks/w14/recap/">Week 14 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
 </html>

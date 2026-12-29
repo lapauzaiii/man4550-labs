@@ -1,27 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>W11.E - Cowford Simple Regression</title>
-    <link rel="stylesheet" href="../assets/css/cowford.css" />
-    <script defer src="../assets/vendor/jstat.min.js"></script>
-    <script defer src="../assets/js/models.js"></script>
-    <script defer src="../assets/js/cowford-nav.js"></script>
-    <script defer src="../assets/js/labs.js"></script>
-  </head>
-  <body data-week="11">
-    <main class="cf-main">
-      <header class="cf-head">
-        <p class="cf-kicker">Cowford Properties / W11.E</p>
-        <h1>Simple Regression</h1>
-        <p class="cf-muted">
-          Connect lease area to annual rent, then examine how individual
-          observations affect the fitted relationship.
-        </p>
-      </header>
-      <div id="lab"></div>
-      <noscript>This interactive lab requires JavaScript.</noscript>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 11 Rent Forecast Lab | MAN 4550</title>
+  <meta name="description" content="Draw a line through 20 leases, then use it to predict a rent.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w11/">Week 11</a></nav>
+  <p class="kicker">W11.E · Interactive lab · Ungraded</p>
+  <h1>Rent Forecast Lab</h1>
+  <p class="sub">Fit a line, and find out how far to trust it. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 11 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">A space of 2,200 square feet is about to come open. What rent should Properties ask?</p>
+    <p>Properties has records for 20 leases, from 800 to 3,000 square feet. Larger spaces rent for more, but the pattern is not perfect. You will draw a line through the leases and use it to predict.</p>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different business: a print shop predicts the cost of a job. Cost = $30 + $12 × (hundreds of pages). Its data covers 100 to 2,000 pages, and a typical miss is $20.</p>
+      <ol class="example-steps"><li>For 500 pages, X = 5.</li><li>Predicted cost: 30 + 12(5) = $90.</li><li>A rough range is 90 ± 2(20), or $50 to $130.</li><li>For 10,000 pages, do not use the line. The data stops at 2,000.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">Even the best line will miss. How far off will it be on a typical lease?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="1" aria-pressed="false">About $1,000 a year</button>
+      <button type="button" class="btn ghost" data-guess="9" aria-pressed="false">About $9,000 a year</button>
+      <button type="button" class="btn ghost" data-guess="25" aria-pressed="false">About $25,000 a year</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to continue.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Draw the line, then use it</h2>
+      <p>Move the two sliders until the line runs through the middle of the points. Try to make the typical miss as small as you can.</p>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <p class="actions"><button type="button" class="btn" id="best">Show the best line</button> <button type="button" class="btn ghost" id="reset">Reset</button></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <h3 id="gt">Twenty leases</h3>
+      <svg class="chart" id="chart" role="img" aria-labelledby="gt chartNote"></svg>
+      <p class="fine" id="chartNote"></p>
+      <h3>Predict a rent with the best line</h3>
+      <div class="grid-3 sliders" id="space"></div>
+      <div class="result" id="forecast" aria-live="polite"></div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Predict each answer. Then use the sliders to check, and open the explanation.</p>
+      <ol>
+        <li>Set the start of the line to 0. What slope gives the smallest typical miss? Is the line much worse?
+          <details><summary>Explain</summary><p>A slope of 26.5, with a typical miss of about $9,100. The best line misses by about $8,600. Two quite different lines can fit almost equally well, so do not read too much into the intercept.</p></details></li>
+        <li>Show the best line. Which lease misses by the most, and in which direction?
+          <details><summary>Explain</summary><p>Lease 19. It rents for about $16,500 less than the line says. It has 2,900 square feet, so size is not the reason. You will find out more next week.</p></details></li>
+        <li>Move the area of the space from 3,000 to 6,000 square feet. What changes?
+          <details><summary>Explain</summary><p>The arithmetic still works, but the lab tells you not to use the answer. No lease in the data is larger than 3,000 square feet.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>CFO Damar Okoye asks what rent to put in the advertisement, and how sure you are. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"Ask about $___ a year. Based on 20 leases, a space this size usually rents for between $___ and $___. The model uses only ___. Before we advertise, I would also check ___."</p>
+    </section>
+  </div>
+
+  <p class="actions"><a class="btn ghost" href="../weeks/w11/">Back to Week 11</a> <a class="btn ghost" href="../weeks/w11/recap/">Week 11 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
 </html>
