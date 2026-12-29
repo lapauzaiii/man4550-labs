@@ -202,9 +202,11 @@ export function parseWeek(raw, label = 'week') {
     const bs = blocks(s.lines);
     if (/^Recap:/.test(s.title)) week.after.recap.push({ title: s.title.replace(/^Recap:\s*/, ''), blocks: bs });
     else if (/^Practice/i.test(s.title)) {
+      let intro = [];
       for (let i = 0; i < bs.length; i++) {
         const got = takeQuestion(bs, i);
-        if (got) { week.after.practice.push(got.q); i += got.used - 1; }
+        if (got) { week.after.practice.push({ ...got.q, intro }); intro = []; i += got.used - 1; }
+        else intro.push(bs[i]); // the setup that the next questions share, such as a table
       }
     } else if (/^Labs?/i.test(s.title)) week.after.labs = bs.flatMap(b => b.type === 'ul' ? b.items : []);
     else week.after.extra.push({ title: s.title.trim(), blocks: bs });
@@ -409,7 +411,7 @@ export function renderHub(w) {
   <section id="after" class="phase" aria-labelledby="after-h">
     <h2 id="after-h"><span class="phase-num">3</span> After class</h2>
     ${afterParts.length ? `<div class="grid-2">${afterParts.join('')}</div>` : ''}
-    ${w.after.practice.length ? `<div class="panel"><h3>Practice (${w.after.practice.length} questions)</h3><p class="fine">Self-check. Pick an answer to see whether it is right and why. Ungraded; nothing is saved or submitted. These are practice questions only and do not come from your quizzes.</p>${w.after.practice.map((q, i) => `<div class="practice-item"><p class="q-num">Question ${i + 1}</p>${renderQuestion(q, 'selfcheck')}</div>`).join('')}</div>` : ''}
+    ${w.after.practice.length ? `<div class="panel"><h3>Practice (${w.after.practice.length} questions)</h3><p class="fine">Self-check. Pick an answer to see whether it is right and why. Ungraded; nothing is saved or submitted. These are practice questions only and do not come from your quizzes.</p>${w.after.practice.map((q, i) => `${q.intro.length ? `<div class="practice-setup">${q.intro.map(renderBlock).join('')}</div>` : ''}<div class="practice-item"><p class="q-num">Question ${i + 1}</p>${renderQuestion(q, 'selfcheck')}</div>`).join('')}</div>` : ''}
   </section>
 </main>
 <footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>`;
