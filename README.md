@@ -20,15 +20,16 @@ tracks. AI assignments and transcript submissions are retired.
 | 8 | `week8/` | Network Lab: how much Baymeadows cross-dock space to lease |
 | 9 | `week9/` | Project Schedule Lab: an office renovation, critical path, and the cheapest way to finish sooner |
 | 10 | `week10/` | Promise Date Lab: chance of finishing on time by formula and by 5,000 simulated runs; `week10/lesson/` redirects to the Week 10 page |
-| 11 | `week11/` | Simple regression: guided forecast and editable classroom sample |
-| 12 | `week12/` | Multiple regression: price a lease with Model B, build Models A to C, residuals, plain-English cards |
-| 13 | `week13/` | Canonical warehouse payoff table, EMV, EVPI, regret and tree rollback |
-| 14 | `week14/` | Exhaustive binary capital allocation and schedule-risk sensitivity |
+| 11 | `week11/` | Rent Forecast Lab: fit a line to 20 leases by hand, compare it with the best line, and predict |
+| 12 | `week12/` | Rent Model Lab: choose variables, compare adjusted R², and price a space |
+| 13 | `week13/` | Decision Lab: payoff table, expected value, EVPI, and schedule risk; `week13/lesson/` redirects to the Week 13 page |
+| 14 | `week14/` | Board Decision Lab: every set of projects under a budget, with schedule risk |
+| 15 | `week15/` | Final Practice, 49 questions for Weeks 8 to 14, on the Week 7 engine; `final-review/` redirects to the Week 15 page |
 
 Every hosted lab includes shared Cowford navigation. Earlier URLs, including
 version query strings and `week6/w6d-cowford-properties-solver.html`, remain valid.
-Weeks 1-10 use the Spring 2027 design (`styles/course.css`, `styles/lab.css`). The
-Fall 2026 versions of Weeks 5-10 are kept in `archive/fall-2026/`.
+Weeks 1-15 use the Spring 2027 design (`styles/course.css`, `styles/lab.css`). The
+Fall 2026 versions of Weeks 5-14 and the final review are kept in `archive/fall-2026/`.
 
 Week pages, class decks, and recaps are generated. Edit `content/wNN.md`, then run
 `node tools/build-weeks.mjs`. The build stops if a page holds instructor-only text.
@@ -43,7 +44,7 @@ Week pages, class decks, and recaps are generated. Edit `content/wNN.md`, then r
   differ from textbook PERT approximations. Fixed seeds reproduce samples.
 - Week 11 supplied equation: `8.40 + 22.50X`, X in thousands of square feet,
   Y in thousands of annual dollars.
-- Week 12 uses 20 synthetic Cowford leases (`assets/js/week12.js`) in the same
+- Weeks 11 and 12 use 20 synthetic Cowford leases (`week11/model.js`, `week12/model.js`) in the same
   units. Area alone reproduces Week 11 exactly (R² .780). Model B, area + age +
   prime flag: `21.4746 + 18.3577 Area - 0.5386 Age + 8.4628 Prime`, R² .9056,
   adjusted R² .8879 (published rounded as 21.47, 18.36, -0.54, 8.46). Model C
@@ -60,7 +61,7 @@ Week pages, class decks, and recaps are generated. Edit `content/wNN.md`, then r
 ### Maintenance and Verification
 
 Shared identity is in `assets/css/cowford.css` and `assets/js/cowford-nav.js`.
-Weeks 11-14, and the archived Weeks 9-10, share `assets/js/models.js` and `assets/js/labs.js`; week pages only
+The archived Fall labs for Weeks 9-14 share `assets/js/models.js` and `assets/js/labs.js`; week pages only
 declare their topic and week. Vendored jStat 1.9.6 supplies QR least squares,
 distribution functions, and inferential statistics; its MIT license is included
 in `assets/vendor/jstat-LICENSE`. All runtime assets are local to the repository.

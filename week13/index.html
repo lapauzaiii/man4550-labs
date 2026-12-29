@@ -1,28 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>W13.E - Cowford Decisions Under Risk</title>
-    <link rel="stylesheet" href="../assets/css/cowford.css" />
-    <script defer src="../assets/vendor/jstat.min.js"></script>
-    <script defer src="../assets/js/models.js"></script>
-    <script defer src="../assets/js/cowford-nav.js"></script>
-    <script defer src="../assets/js/labs.js"></script>
-  </head>
-  <body data-week="13">
-    <main class="cf-main">
-      <header class="cf-head">
-        <p class="cf-kicker">Cowford Holdings / W13.E</p>
-        <h1>Decisions Under Risk</h1>
-        <p class="cf-muted">
-          Compare warehouse alternatives using expected value, worst cases, and
-          the value of better information.
-        </p>
-        <p><a href="lesson/">New this week: start with the self-paced lesson</a> (no class Nov 11).</p>
-      </header>
-      <div id="lab"></div>
-      <noscript>This interactive lab requires JavaScript.</noscript>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 13 Decision Lab | MAN 4550</title>
+  <meta name="description" content="Change the forecast for the warehouse, and see when the best plan changes.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w13/">Week 13</a></nav>
+  <p class="kicker">W13.E · Interactive lab · Ungraded</p>
+  <h1>Decision Lab</h1>
+  <p class="sub">Find out how much your forecast has to be right. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 13 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">How strong must demand be before the full expansion is the better plan?</p>
+    <p>The board can build the full warehouse, build it in phases, or wait. The forecast is <strong>30%</strong> strong demand, <strong>45%</strong> moderate, and <strong>25%</strong> weak. If the full expansion is late, Cowford loses a contract worth <strong>$1,020K</strong>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Plan</th><th scope="col">Strong</th><th scope="col">Moderate</th><th scope="col">Weak</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Full expansion</th><td class="num">$1,180K</td><td class="num">$340K</td><td class="num">−$610K</td></tr>
+        <tr><th scope="row">Phased expansion</th><td class="num">$740K</td><td class="num">$410K</td><td class="num">−$180K</td></tr>
+        <tr><th scope="row">Wait</th><td class="num">$260K</td><td class="num">$190K</td><td class="num">$60K</td></tr>
+      </tbody></table></div>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different decision: a caterer can prepare for a large party or a small one. Large pays $900 if it is busy and loses $300 if it is not. Small pays $400 either way. The chance of a busy night is 60%.</p>
+      <ol class="example-steps"><li>Large: 0.60(900) + 0.40(−300) = 540 − 120 = $420.</li><li>Small: $400.</li><li>Large is ahead by only $20, and it could lose $300.</li><li>At 58%, Large falls to $396, and the answer flips.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">Leave out the risk of being late, and keep weak demand at 25%. At what chance of strong demand does the full expansion take the lead?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="32" aria-pressed="false">About 32%</button>
+      <button type="button" class="btn ghost" data-guess="45" aria-pressed="false">About 45%</button>
+      <button type="button" class="btn ghost" data-guess="60" aria-pressed="false">About 60%</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to continue.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Change the forecast</h2>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <p class="actions"><button type="button" class="btn ghost" id="reset">Reset</button></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <h3 id="gt">Expected value of each plan</h3>
+      <svg class="chart" id="chart" role="img" aria-labelledby="gt chartNote"></svg>
+      <p class="fine" id="chartNote"></p>
+      <div class="table-wrap"><table id="pay"></table></div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Reset first. Predict each answer. Then use the sliders to check, and open the explanation.</p>
+      <ol>
+        <li>Set the chance of being on time to 86%. How strong must demand be now?
+          <details><summary>Explain</summary><p>About 60%. The risk of being late takes about $143K from the full expansion, so it needs a much better forecast to catch up.</p></details></li>
+        <li>Reset. Raise the chance of weak demand. When does waiting become the best plan?
+          <details><summary>Explain</summary><p>At about 65%. The phased plan can absorb a lot of bad news before it loses to waiting.</p></details></li>
+        <li>Reset. A firm offers a perfect demand forecast for $200K. Would you buy it?
+          <details><summary>Explain</summary><p>No. The lab shows that knowing the demand is worth at most $192K. A real forecast is never perfect, so it is worth less.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>CFO Damar Okoye asks for one plan and the main reason someone might disagree. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"I recommend ___. Its expected value is $___K, and its worst case is ___. Someone may prefer ___, because ___. I would change my mind if ___."</p>
+    </section>
+  </div>
+
+  <p class="actions"><a class="btn ghost" href="../weeks/w13/">Back to Week 13</a> <a class="btn ghost" href="../weeks/w13/recap/">Week 13 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
 </html>

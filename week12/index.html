@@ -1,28 +1,80 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>W12.E - Cowford Multiple Regression</title>
-    <link rel="stylesheet" href="../assets/css/cowford.css" />
-    <script defer src="../assets/vendor/jstat.min.js"></script>
-    <script defer src="../assets/js/models.js"></script>
-    <script defer src="../assets/js/cowford-nav.js"></script>
-    <script defer src="../assets/js/week12.js"></script>
-  </head>
-  <body data-week="12">
-    <main class="cf-main">
-      <header class="cf-head">
-        <p class="cf-kicker">Cowford Properties / W12.E</p>
-        <h1>Multiple Regression</h1>
-        <p class="cf-muted">
-          Add building age and location to the Week 11 rent model, watch the
-          area coefficient move, and see what happens when two predictors say
-          the same thing.
-        </p>
-      </header>
-      <div id="lab"></div>
-      <noscript>This interactive lab requires JavaScript.</noscript>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 12 Rent Model Lab | MAN 4550</title>
+  <meta name="description" content="Choose which facts belong in a rent model, then price a space.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w12/">Week 12</a></nav>
+  <p class="kicker">W12.E · Interactive lab · Ungraded</p>
+  <h1>Rent Model Lab</h1>
+  <p class="sub">Add facts to a model, and see which ones earn their place. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 12 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Which facts belong in the rent model, and what should Properties ask for this space?</p>
+    <p>The space has <strong>1,800 square feet</strong> in a <strong>15-year-old</strong> building, in a <strong>prime</strong> location, with <strong>7</strong> parking spaces. Properties has records for the same 20 leases as last week. Now you can use four facts about each one.</p>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different business: a gym predicts monthly visits from a member's age and distance from home. It then adds the distance in kilometers next to the distance in miles.</p>
+      <ol class="example-steps"><li>R² does not fall, because it never does.</li><li>Adjusted R² falls, because the new fact adds nothing.</li><li>The two distance coefficients become strange, because they share the same information.</li><li>The gym keeps one of them.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">Your model has area, age, and prime location. You add parking. What happens to R²?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="down" aria-pressed="false">It falls, if parking does not matter</button>
+      <button type="button" class="btn ghost" data-guess="same" aria-pressed="false">It cannot change</button>
+      <button type="button" class="btn ghost" data-guess="up" aria-pressed="false">It rises, even if parking adds little</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to continue.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Build a model</h2>
+      <p>Choose which facts to use. The model is fitted again each time.</p>
+      <div class="practice-q" id="vars" role="group" aria-label="Facts in the model"></div>
+      <p class="actions"><button type="button" class="btn ghost" id="reset">Reset</button></p>
+      <div class="result" id="stats" aria-live="polite"></div>
+      <div class="table-wrap"><table id="coefs"></table></div>
+      <h3>Price a space with your model</h3>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <div class="result" id="price" aria-live="polite"></div>
+      <h3 id="gt">Actual rent and predicted rent</h3>
+      <svg class="chart" id="chart" role="img" aria-labelledby="gt chartNote"></svg>
+      <p class="fine" id="chartNote"></p>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Predict each answer. Then use the boxes to check, and open the explanation.</p>
+      <ol>
+        <li>Use only prime location. Then add area and age. Why does the prime coefficient fall from 20.57 to 8.46?
+          <details><summary>Explain</summary><p>Alone, it takes credit for everything that is different about prime spaces. They are also larger and newer on average. With area and age in the model, it measures only the location.</p></details></li>
+        <li>Use all four facts. Would you tell the board that area hardly matters?
+          <details><summary>Explain</summary><p>No. The coefficient of area falls to 2.81 because area and parking carry the same information. The model cannot divide the credit between them.</p></details></li>
+        <li>Use parking, age, and prime, and leave out area. Adjusted R² is a little higher than with area. Which model would you choose?
+          <details><summary>Explain</summary><p>The two are nearly the same: 0.894 and 0.888. Either can predict. Many managers would keep area, because a lease is priced by the square foot and the coefficient is easy to explain. The numbers narrow the choice, and judgment makes it.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>CFO Damar Okoye wants one model that the leasing team can use, and a rent for this space. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"Use ___, ___, and ___. For this space, ask about $___ a year. The usual range is $___ to $___. I left out ___, because ___."</p>
+    </section>
+  </div>
+
+  <p class="actions"><a class="btn ghost" href="../weeks/w12/">Back to Week 12</a> <a class="btn ghost" href="../weeks/w12/recap/">Week 12 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
 </html>
