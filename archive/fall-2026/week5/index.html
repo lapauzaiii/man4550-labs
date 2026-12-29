@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base target="_parent">
+  <title>W5.E Interactive Sensitivity Lab</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5f6f85;
+      --line: #dbe3ee;
+      --soft: #f7f9fc;
+      --blue: #1f5fbf;
+      --green: #14835f;
+      --red: #c73535;
+      --amber: #b76a14;
+      --purple: #6d4bc2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .lab {
+      width: min(1380px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 34px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .kicker {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.12;
+    }
+
+    .subhead {
+      max-width: 820px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .tabs,
+    .mode-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid #c9d4e4;
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .tab,
+    .mode-btn,
+    .scenario-btn,
+    .choice-btn,
+    .nav-btn {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: #43546c;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tab,
+    .mode-btn {
+      padding: 8px 12px;
+    }
+
+    .tab.active,
+    .mode-btn.active,
+    .scenario-btn.active,
+    .choice-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+
+    .panel.pad {
+      padding: 16px 18px;
+    }
+
+    .control-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .formula {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      gap: 16px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--soft);
+    }
+
+    .metric-label {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 850;
+      color: #33445c;
+    }
+
+    .body-copy {
+      margin: 0;
+      color: #495a72;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .hint {
+      margin: 8px 0 0;
+      color: #7d8ba0;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .graph {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.18;
+      min-height: 280px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(to right, rgba(23, 32, 51, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 32, 51, 0.05) 1px, transparent 1px),
+        #fff;
+      background-size: 10% 10%;
+      overflow: hidden;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .chart-wrap {
+      height: 244px;
+      display: flex;
+      align-items: end;
+      gap: 14px;
+      padding: 10px 4px 0;
+      border-bottom: 1px solid #edf1f6;
+    }
+
+    .bar-col {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .bar {
+      width: 74%;
+      min-height: 8px;
+      border-radius: 5px 5px 0 0;
+      transition: height 0.18s, opacity 0.18s;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+    }
+
+    .scenario-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .scenario-btn,
+    .choice-btn {
+      padding: 7px 10px;
+      border-color: #cbd5e1;
+      background: #fff;
+    }
+
+    .choice-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      text-align: left;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #edf1f6;
+      text-align: left;
+    }
+
+    td:not(:first-child),
+    th:not(:first-child) {
+      text-align: right;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #fff6dc;
+      color: #8b560e;
+      font-size: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .badge.slack {
+      background: #edf1f6;
+      color: var(--muted);
+    }
+
+    .insight {
+      border-left: 4px solid var(--blue);
+      background: #eef5ff;
+    }
+
+    .side {
+      position: sticky;
+      top: 16px;
+    }
+
+    .step-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .progress {
+      height: 7px;
+      border-radius: 999px;
+      background: #e5ebf4;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress > div {
+      height: 100%;
+      width: 16.66%;
+      background: var(--blue);
+      transition: width 0.2s;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-color: #cbd5e1;
+      background: #fff;
+    }
+
+    .nav-btn.next {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .nav-btn:disabled {
+      cursor: not-allowed;
+      color: #9aa7b7;
+      background: #eef2f7;
+      border-color: #e3e9f2;
+    }
+
+    .focus {
+      box-shadow: 0 0 0 3px rgba(31, 95, 191, 0.18);
+      border-color: var(--blue);
+    }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .footer {
+      margin: 18px 0 0;
+      color: #8c98aa;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .shell > *, .grid > *, .metric { min-width: 0; }
+    h1 { font-size: 32px; line-height: 1.25; }
+    .panel-title, .step-title { font-size: 22px; line-height: 1.35; }
+    .subhead, .body-copy, table { font-size: 18px; }
+    .kicker, .formula, .hint, .bar-col, .footer,
+    .metric-label, th, .badge { font-size: 16px; }
+    .tab, .mode-btn, .scenario-btn, .choice-btn, .nav-btn {
+      font-size: 17px;
+      min-height: 44px;
+      white-space: normal;
+    }
+    .tabs, .mode-toggle { flex-wrap: wrap; max-width: 100%; }
+    table { table-layout: fixed; }
+    th, td { overflow-wrap: anywhere; padding: 12px 8px; }
+    .badge { white-space: normal; text-align: center; }
+    .hint, .footer { color: var(--muted); }
+    .metric { padding: 16px; }
+    .chart-wrap { height: 300px; }
+
+    @media (max-width: 1180px) {
+      .shell,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="../../../assets/css/cowford.css">
+<script defer src="../../../assets/js/cowford-nav.js"></script>
+</head>
+<body>
+  <div class="lab">
+    <header class="topbar">
+      <div>
+        <p class="kicker">MAN4550 · Week 5.E</p>
+        <h1>Interactive Sensitivity Lab</h1>
+        <p class="subhead">Use a two-variable Logistics model to make sensitivity vocabulary visible, then apply the same thinking to the verified Cowford Professional Services staffing model tested in W5.D.</p>
+      </div>
+      <div class="mode-toggle" aria-label="Mode">
+        <button class="mode-btn active" id="exploreMode" type="button">Explore</button>
+        <button class="mode-btn" id="lectureMode" type="button">Lecture</button>
+      </div>
+    </header>
+
+    <div class="control-strip">
+      <div class="tabs" aria-label="Lab panes">
+        <button class="tab active" id="logisticsTab" type="button">Logistics Concept Intro</button>
+        <button class="tab" id="psTab" type="button">PS Staffing Case</button>
+      </div>
+      <p class="formula" id="paneFormula">Maximize 420R + 560C · 3R + 5C <= 90 driver-hours · 180R + 120C <= 3,600 cargo</p>
+    </div>
+
+    <div class="shell">
+      <main>
+        <section class="pane active" id="logisticsPane">
+          <div class="grid">
+            <section class="panel pad" data-focus="graph">
+              <h2 class="panel-title">Feasible Region and Optimal Corner</h2>
+              <div class="graph" id="logisticsGraph" aria-label="Logistics feasible region graph"></div>
+              <p class="hint">The graph exists because this model has two variables. Most real sensitivity reports, including the staffing model, cannot be drawn this cleanly.</p>
+            </section>
+
+            <section class="panel pad" data-focus="logistics-report">
+              <h2 class="panel-title">Current Solution</h2>
+              <div class="metric-grid">
+                <div class="metric">
+                  <p class="metric-label">Residential</p>
+                  <div class="metric-value" id="rValue">0</div>
+                </div>
+                <div class="metric">
+                  <p class="metric-label">Commercial</p>
+                  <div class="metric-value" id="cValue">0</div>
+                </div>
+                <div class="metric">
+                  <p class="metric-label">Margin</p>
+                  <div class="metric-value" id="marginValue">$0</div>
+                </div>
+              </div>
+              <table style="margin-top: 12px;">
+                <thead>
+                  <tr><th>Constraint</th><th>Status</th><th>Shadow Price</th></tr>
+                </thead>
+                <tbody id="logisticsRows"></tbody>
+              </table>
+            </section>
+          </div>
+
+          <section class="panel pad" data-focus="logistics-controls">
+            <h2 class="panel-title">Try the Three Vocabulary Moves</h2>
+            <p class="body-copy">These controls are a concept warm-up: binding, slack, shadow price, and allowable range. They prepare students for the harder four-variable staffing model below.</p>
+            <div class="slider-row">
+              <label class="body-copy" for="cargoSlider">Cargo capacity</label>
+              <strong id="cargoValue">3,600</strong>
+            </div>
+            <input id="cargoSlider" type="range" min="3000" max="5200" step="100" value="3600">
+            <div class="slider-row">
+              <label class="body-copy" for="driverSlider">Driver-hours</label>
+              <strong id="driverValue">90</strong>
+            </div>
+            <input id="driverSlider" type="range" min="80" max="170" step="5" value="90">
+            <div class="slider-row">
+              <label class="body-copy" for="commercialSlider">Commercial route margin</label>
+              <strong id="commercialValue">$560</strong>
+            </div>
+            <input id="commercialSlider" type="range" min="420" max="760" step="20" value="560">
+            <div class="scenario-row">
+              <button class="scenario-btn" type="button" data-logistics="cargo">Gate 1: cargo to 4,800</button>
+              <button class="scenario-btn" type="button" data-logistics="margin">Gate 2: margin to $600</button>
+              <button class="scenario-btn" type="button" data-logistics="drivers">Gate 3: drivers to 160</button>
+              <button class="scenario-btn" type="button" data-logistics="reset">Reset</button>
+            </div>
+          </section>
+
+          <section class="panel pad insight" data-focus="logistics-insight">
+            <h2 class="panel-title">Concept Check</h2>
+            <p class="body-copy" id="logisticsInsight"></p>
+          </section>
+        </section>
+
+        <section class="pane" id="psPane">
+          <section class="panel pad" data-focus="ps-controls">
+            <h2 class="panel-title">Deployable Hours Capacity</h2>
+            <div class="slider-row">
+              <label class="body-copy" for="hoursSlider">Capacity used in the PS staffing model</label>
+              <strong id="hoursValue">3,200</strong>
+            </div>
+            <input id="hoursSlider" type="range" min="2800" max="3400" step="10" value="3200">
+            <div class="scenario-row">
+              <button class="scenario-btn active" type="button" data-hours="3200">Stated capacity</button>
+              <button class="scenario-btn" type="button" data-hours="3150">Crossover</button>
+              <button class="scenario-btn" type="button" data-hours="3050">Real capacity</button>
+            </div>
+          </section>
+
+          <div class="grid">
+            <section class="panel pad" data-focus="ps-chart">
+              <h2 class="panel-title">Optimal Staffing Allocation</h2>
+              <div class="chart-wrap" id="psChart"></div>
+              <p class="hint">Faded bars are held at contractual minimums.</p>
+            </section>
+
+            <section class="panel pad" data-focus="ps-report">
+              <h2 class="panel-title">Sensitivity Readout</h2>
+              <div class="metric-grid">
+                <div class="metric">
+                  <p class="metric-label">Revenue</p>
+                  <div class="metric-value" id="revenueValue">$180,000</div>
+                </div>
+                <div class="metric">
+                  <p class="metric-label">Hours Shadow</p>
+                  <div class="metric-value" id="hoursShadow">$0</div>
+                </div>
+                <div class="metric">
+                  <p class="metric-label">Budget Shadow</p>
+                  <div class="metric-value" id="budgetShadow">$2</div>
+                </div>
+              </div>
+              <table style="margin-top: 12px;">
+                <thead>
+                  <tr><th>Resource</th><th>Status</th><th>Used</th></tr>
+                </thead>
+                <tbody id="psRows"></tbody>
+              </table>
+            </section>
+          </div>
+
+          <section class="panel pad" data-focus="ps-gates">
+            <h2 class="panel-title">Prediction Gates</h2>
+            <div class="choice-grid">
+              <button class="choice-btn" type="button" data-choice="budget">At 3,200 hours, leadership should ask for more budget.</button>
+              <button class="choice-btn" type="button" data-choice="hours">At 3,200 hours, leadership should ask for more deployable hours.</button>
+              <button class="choice-btn" type="button" data-choice="verify">The right answer depends on whether 3,200 is real operating capacity.</button>
+            </div>
+            <p class="hint" id="choiceNote">Choose a gate to reveal the connection to W5.D.</p>
+          </section>
+
+          <section class="panel pad insight" data-focus="ps-insight">
+            <h2 class="panel-title">Managerial Interpretation</h2>
+            <p class="body-copy" id="psInsight"></p>
+          </section>
+        </section>
+      </main>
+
+      <aside class="panel pad side" id="lecturePanel">
+        <p class="kicker" id="stepKicker">Explore Mode</p>
+        <div class="progress"><div id="progressFill"></div></div>
+        <h2 class="step-title" id="stepTitle">Start With the Picture</h2>
+        <p class="body-copy" id="stepBody">Use the Logistics pane as a visual warm-up. Then switch to PS Staffing and apply the same report-reading logic to the case model.</p>
+        <div class="nav-row">
+          <button class="nav-btn" id="prevStep" type="button">Previous</button>
+          <button class="nav-btn next" id="nextStep" type="button">Next</button>
+        </div>
+      </aside>
+    </div>
+
+    <p class="footer">MAN4550 · Week 5.E Interactive Sensitivity Lab · Logistics concept intro + Professional Services staffing case</p>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const num = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 1 });
+
+    const cats = [
+      { key: "C", label: "Consultants", short: "Cons", rate: 95, cost: 52, min: 400, color: "#1f5fbf" },
+      { key: "A", label: "Analysts", short: "Anal", rate: 72, cost: 38, min: 600, color: "#6d4bc2" },
+      { key: "K", label: "Coordinators", short: "Coor", rate: 58, cost: 30, min: 300, color: "#14835f" },
+      { key: "S", label: "Support", short: "Supp", rate: 44, cost: 22, min: 200, color: "#2d8b76" },
+    ];
+
+    const lectureSteps = [
+      { pane: "logistics", focus: "graph", title: "Start With the Picture", body: "Two variables let us see the feasible region. The best feasible corner is where the active constraints and objective slope meet." },
+      { pane: "logistics", focus: "logistics-controls", title: "Change a Right-Hand Side", body: "Raise cargo capacity to 4,800. The objective improves because cargo was binding at the baseline." },
+      { pane: "logistics", focus: "logistics-controls", title: "Stay Inside the Range", body: "Raise commercial route margin to $600. The optimal mix does not change because this coefficient is still inside the allowable range." },
+      { pane: "logistics", focus: "logistics-insight", title: "When a Price Expires", body: "Raise driver-hours to 160. The old shadow price cannot be extended forever; the binding pattern changes." },
+      { pane: "ps", focus: "ps-report", title: "Move to the Real Case", body: "The PS staffing model has four variables, so we read tables and bars instead of a two-variable graph." },
+      { pane: "ps", focus: "ps-gates", title: "Make the Recommendation", body: "At 3,200 hours, budget binds and hours are slack. At 3,050, both bind and the correct managerial ask reverses." },
+    ];
+
+    let pane = "logistics";
+    let mode = "explore";
+    let step = 0;
+    let logistics = { cargo: 3600, drivers: 90, commercial: 560 };
+    let hours = 3200;
+
+    function solveLogistics() {
+      const points = [{ r: 0, c: 0 }];
+      points.push({ r: Math.min(logistics.drivers / 3, logistics.cargo / 180), c: 0 });
+      points.push({ r: 0, c: Math.min(logistics.drivers / 5, logistics.cargo / 120) });
+      const det = (3 * 120) - (5 * 180);
+      const r = ((logistics.drivers * 120) - (5 * logistics.cargo)) / det;
+      const c = ((3 * logistics.cargo) - (logistics.drivers * 180)) / det;
+      if (r >= 0 && c >= 0) points.push({ r, c });
+      const feasible = points.filter((p) => 3 * p.r + 5 * p.c <= logistics.drivers + 0.001 && 180 * p.r + 120 * p.c <= logistics.cargo + 0.001);
+      const scored = feasible.map((p) => ({ ...p, z: 420 * p.r + logistics.commercial * p.c }));
+      return scored.sort((a, b) => b.z - a.z)[0];
+    }
+
+    function logisticsStatus(sol) {
+      const driverUsed = 3 * sol.r + 5 * sol.c;
+      const cargoUsed = 180 * sol.r + 120 * sol.c;
+      const driverBind = Math.abs(driverUsed - logistics.drivers) < 0.02;
+      const cargoBind = Math.abs(cargoUsed - logistics.cargo) < 0.02;
+      let driverShadow = 0;
+      let cargoShadow = 0;
+      if (driverBind && cargoBind) {
+        driverShadow = (180 * logistics.commercial - 120 * 420) / 540;
+        cargoShadow = (5 * 420 - 3 * logistics.commercial) / 540;
+      } else if (driverBind) {
+        driverShadow = logistics.commercial / 5;
+      } else if (cargoBind) {
+        cargoShadow = logistics.commercial / 120;
+      }
+      return { driverUsed, cargoUsed, driverBind, cargoBind, driverShadow, cargoShadow };
+    }
+
+    function solvePs(capacity) {
+      if (capacity > 3150) {
+        return {
+          a: { C: 400, A: 600, K: 300, S: 1850 },
+          z: 180000,
+          hourUsed: 3150,
+          budgetUsed: 93300,
+          hourShadow: 0,
+          budgetShadow: 2,
+        };
+      }
+      const A = (78900 - 22 * capacity) / 16;
+      const S = (38 * capacity - 90100) / 16;
+      return {
+        a: { C: 400, A, K: 300, S },
+        z: 162675 + 5.5 * capacity,
+        hourUsed: capacity,
+        budgetUsed: 93300,
+        hourShadow: 5.5,
+        budgetShadow: 1.75,
+      };
+    }
+
+    function setPane(next) {
+      pane = next;
+      $("logisticsPane").classList.toggle("active", pane === "logistics");
+      $("psPane").classList.toggle("active", pane === "ps");
+      $("logisticsTab").classList.toggle("active", pane === "logistics");
+      $("psTab").classList.toggle("active", pane === "ps");
+      $("paneFormula").textContent = pane === "logistics"
+        ? "Maximize 420R + 560C · 3R + 5C <= 90 driver-hours · 180R + 120C <= 3,600 cargo"
+        : "Maximize 95C + 72A + 58K + 44S · Hours <= capacity · Budget <= $93,300 · minimum staffing";
+      render();
+    }
+
+    function drawLogistics(sol) {
+      const maxR = Math.max(35, logistics.cargo / 180 + 4, logistics.drivers / 3 + 4);
+      const maxC = Math.max(35, logistics.cargo / 120 + 4, logistics.drivers / 5 + 4);
+      const x = (r) => 38 + (r / maxR) * 250;
+      const y = (c) => 278 - (c / maxC) * 240;
+      const driverC = logistics.drivers / 5;
+      const driverR = logistics.drivers / 3;
+      const cargoC = logistics.cargo / 120;
+      const cargoR = logistics.cargo / 180;
+      const poly = [
+        [x(0), y(0)],
+        [x(Math.min(driverR, cargoR)), y(0)],
+        [x(sol.r), y(sol.c)],
+        [x(0), y(Math.min(driverC, cargoC))],
+      ].map((p) => p.join(",")).join(" ");
+      $("logisticsGraph").innerHTML = `
+        <svg viewBox="0 0 320 310" role="img" aria-label="Feasible region">
+          <line x1="38" y1="278" x2="300" y2="278" stroke="#506078" stroke-width="1"/>
+          <line x1="38" y1="278" x2="38" y2="24" stroke="#506078" stroke-width="1"/>
+          <polygon points="${poly}" fill="rgba(31,95,191,.15)" stroke="#1f5fbf" stroke-width="2"/>
+          <line x1="${x(0)}" y1="${y(driverC)}" x2="${x(driverR)}" y2="${y(0)}" stroke="#c73535" stroke-width="2"/>
+          <line x1="${x(0)}" y1="${y(cargoC)}" x2="${x(cargoR)}" y2="${y(0)}" stroke="#14835f" stroke-width="2"/>
+          <circle cx="${x(sol.r)}" cy="${y(sol.c)}" r="5" fill="#172033"/>
+          <text x="46" y="24" font-size="11" fill="#5f6f85">Commercial routes</text>
+          <text x="216" y="296" font-size="11" fill="#5f6f85">Residential routes</text>
+          <text x="${x(sol.r) + 8}" y="${y(sol.c) - 8}" font-size="11" fill="#172033">optimum</text>
+        </svg>`;
+    }
+
+    function renderLogistics() {
+      const sol = solveLogistics();
+      const status = logisticsStatus(sol);
+      $("cargoValue").textContent = num(logistics.cargo);
+      $("driverValue").textContent = num(logistics.drivers);
+      $("commercialValue").textContent = money(logistics.commercial);
+      $("rValue").textContent = num(sol.r);
+      $("cValue").textContent = num(sol.c);
+      $("marginValue").textContent = money(sol.z);
+      $("logisticsRows").innerHTML = `
+        <tr><td>Driver-hours</td><td>${status.driverBind ? '<span class="badge">Binding</span>' : '<span class="badge slack">Slack</span>'}</td><td>${money(status.driverShadow)}/hr</td></tr>
+        <tr><td>Cargo capacity</td><td>${status.cargoBind ? '<span class="badge">Binding</span>' : '<span class="badge slack">Slack</span>'}</td><td>${money(status.cargoShadow)}/unit</td></tr>`;
+      drawLogistics(sol);
+      if (logistics.cargo === 4800) {
+        $("logisticsInsight").textContent = "Gate 1: increasing cargo to 4,800 raises margin because cargo capacity was binding. This is the simplest visible version of a positive shadow price.";
+      } else if (logistics.commercial === 600) {
+        $("logisticsInsight").textContent = "Gate 2: raising commercial margin to $600 does not change the mix. The coefficient changed, but not far enough to move the optimal corner.";
+      } else if (logistics.drivers === 160) {
+        $("logisticsInsight").textContent = "Gate 3: adding driver-hours eventually stops helping because the binding pattern changes. Shadow prices are local, not permanent.";
+      } else {
+        $("logisticsInsight").textContent = "At the baseline, the report language can be seen: binding constraints are tight, slack constraints have room left, and shadow prices tell us what an extra unit is worth while the current basis remains valid.";
+      }
+    }
+
+    function renderPs() {
+      const sol = solvePs(hours);
+      const maxHours = Math.max(...cats.map((c) => sol.a[c.key]));
+      $("hoursValue").textContent = num(hours);
+      $("revenueValue").textContent = money(sol.z);
+      $("hoursShadow").textContent = money(sol.hourShadow);
+      $("budgetShadow").textContent = money(sol.budgetShadow);
+      $("psChart").innerHTML = cats.map((c) => {
+        const h = sol.a[c.key];
+        const min = Math.abs(h - c.min) < 0.1;
+        return `<div class="bar-col">
+          <div class="bar" style="height:${Math.max(8, h / maxHours * 198)}px;background:${c.color};opacity:${min ? 0.48 : 1};"></div>
+          <strong>${c.short}</strong>
+          <span>${num(h)}</span>
+        </div>`;
+      }).join("");
+      $("psRows").innerHTML = `
+        <tr><td>Deployable hours</td><td>${Math.abs(sol.hourUsed - hours) < 0.1 ? '<span class="badge">Binding</span>' : '<span class="badge slack">50 hrs slack</span>'}</td><td>${num(sol.hourUsed)} / ${num(hours)}</td></tr>
+        <tr><td>Weekly budget</td><td><span class="badge">Binding</span></td><td>${money(sol.budgetUsed)} / $93,300</td></tr>`;
+      document.querySelectorAll("[data-hours]").forEach((btn) => btn.classList.toggle("active", Number(btn.dataset.hours) === hours));
+      if (hours >= 3200) {
+        $("psInsight").textContent = "At the stated 3,200 hours, budget is the bottleneck and deployable hours has 50 hours of slack. The sensitivity report supports asking for more budget, but only if the stated capacity is real.";
+      } else if (hours === 3150) {
+        $("psInsight").textContent = "At 3,150 hours, the model sits at the crossover point. This is why a seemingly small capacity correction can change the managerial recommendation.";
+      } else if (hours === 3050) {
+        $("psInsight").textContent = "At the real 3,050-hour capacity, both constraints bind. An additional hour is worth $5.50 and an additional budget dollar is worth $1.75, so the correct ask reverses toward deployable hours.";
+      } else {
+        $("psInsight").textContent = "Below 3,150 hours, hours are now scarce. The staffing mix shifts away from Support and toward Analysts because revenue per hour starts to matter more than revenue per budget dollar.";
+      }
+    }
+
+    function applyFocus() {
+      document.querySelectorAll("[data-focus]").forEach((el) => el.classList.remove("focus"));
+      if (mode === "lecture") {
+        const active = lectureSteps[step];
+        document.querySelectorAll(`[data-focus="${active.focus}"]`).forEach((el) => el.classList.add("focus"));
+      }
+    }
+
+    function renderLecture() {
+      const active = lectureSteps[step];
+      $("stepKicker").textContent = mode === "lecture" ? `Lecture Mode · ${step + 1} of ${lectureSteps.length}` : "Explore Mode";
+      $("stepTitle").textContent = mode === "lecture" ? active.title : "Start With the Picture";
+      $("stepBody").textContent = mode === "lecture" ? active.body : "Use the Logistics pane as a visual warm-up. Then switch to PS Staffing and apply the same report-reading logic to the case model.";
+      $("progressFill").style.width = mode === "lecture" ? `${((step + 1) / lectureSteps.length) * 100}%` : "16.66%";
+      $("prevStep").disabled = mode !== "lecture" || step === 0;
+      $("nextStep").disabled = mode !== "lecture" || step === lectureSteps.length - 1;
+      applyFocus();
+    }
+
+    function render() {
+      renderLogistics();
+      renderPs();
+      renderLecture();
+      const params = new URLSearchParams();
+      params.set("pane", pane);
+      if (pane === "logistics") {
+        params.set("cargo", logistics.cargo);
+        params.set("drivers", logistics.drivers);
+        params.set("cm", logistics.commercial);
+      } else {
+        params.set("hours", hours);
+      }
+      history.replaceState(null, "", "#" + params.toString());
+    }
+
+    $("logisticsTab").addEventListener("click", () => setPane("logistics"));
+    $("psTab").addEventListener("click", () => setPane("ps"));
+    $("exploreMode").addEventListener("click", () => { mode = "explore"; $("exploreMode").classList.add("active"); $("lectureMode").classList.remove("active"); render(); });
+    $("lectureMode").addEventListener("click", () => { mode = "lecture"; step = 0; $("lectureMode").classList.add("active"); $("exploreMode").classList.remove("active"); setPane(lectureSteps[0].pane); });
+    $("prevStep").addEventListener("click", () => { step = Math.max(0, step - 1); setPane(lectureSteps[step].pane); });
+    $("nextStep").addEventListener("click", () => { step = Math.min(lectureSteps.length - 1, step + 1); setPane(lectureSteps[step].pane); });
+    $("cargoSlider").addEventListener("input", (e) => { logistics.cargo = Number(e.target.value); render(); });
+    $("driverSlider").addEventListener("input", (e) => { logistics.drivers = Number(e.target.value); render(); });
+    $("commercialSlider").addEventListener("input", (e) => { logistics.commercial = Number(e.target.value); render(); });
+    $("hoursSlider").addEventListener("input", (e) => { hours = Number(e.target.value); render(); });
+    document.querySelectorAll("[data-logistics]").forEach((btn) => btn.addEventListener("click", () => {
+      const gate = btn.dataset.logistics;
+      logistics = { cargo: 3600, drivers: 90, commercial: 560 };
+      if (gate === "cargo") logistics.cargo = 4800;
+      if (gate === "margin") logistics.commercial = 600;
+      if (gate === "drivers") logistics.drivers = 160;
+      $("cargoSlider").value = logistics.cargo;
+      $("driverSlider").value = logistics.drivers;
+      $("commercialSlider").value = logistics.commercial;
+      render();
+    }));
+    document.querySelectorAll("[data-hours]").forEach((btn) => btn.addEventListener("click", () => {
+      hours = Number(btn.dataset.hours);
+      $("hoursSlider").value = hours;
+      render();
+    }));
+    document.querySelectorAll("[data-choice]").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-choice]").forEach((other) => other.classList.remove("active"));
+      btn.classList.add("active");
+      const choice = btn.dataset.choice;
+      $("choiceNote").textContent = choice === "budget"
+        ? "Correct for the stated 3,200-hour model: budget binds and hours are slack. The W5.D twist is that this recommendation depends on verifying capacity."
+        : choice === "hours"
+          ? "That becomes correct at the real 3,050-hour capacity, but it is not what the stated 3,200-hour sensitivity report says."
+          : "Best managerial framing: the recommendation depends on whether 3,200 hours is operationally real. That is the Week 4 to Week 5 bridge.";
+    }));
+
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (hash.get("pane") === "ps") pane = "ps";
+    if (hash.has("cargo")) logistics.cargo = Number(hash.get("cargo"));
+    if (hash.has("drivers")) logistics.drivers = Number(hash.get("drivers"));
+    if (hash.has("cm")) logistics.commercial = Number(hash.get("cm"));
+    if (hash.has("hours")) hours = Number(hash.get("hours"));
+    $("cargoSlider").value = logistics.cargo;
+    $("driverSlider").value = logistics.drivers;
+    $("commercialSlider").value = logistics.commercial;
+    $("hoursSlider").value = hours;
+    setPane(pane);
+  </script>
+</body>
+</html>
