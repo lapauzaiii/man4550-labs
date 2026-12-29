@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 3 Feasible Region Lab | MAN 4550</title>
+  <meta name="description" content="Graph a two-route linear program, compare its corners, and see which limit matters most.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w03/">Week 3</a></nav>
+  <p class="kicker">W3.E · Interactive lab · Ungraded</p>
+  <h1>Feasible Region Lab</h1>
+  <p class="sub">Move a limit and watch the best plan change. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 3 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">Logistics can add driver-hours or cargo space. Which one should it want more, and how do you know?</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Per route</th><th scope="col">Residential (R)</th><th scope="col">Commercial (C)</th><th scope="col">Available</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Contribution</th><td class="num">$420</td><td class="num">$560</td><td></td></tr>
+        <tr><th scope="row">Driver-hours</th><td class="num">3</td><td class="num">5</td><td class="num">90</td></tr>
+        <tr><th scope="row">Cargo (cubic feet)</th><td class="num">180</td><td class="num">120</td><td class="num">3,600</td></tr>
+      </tbody></table></div>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different decision: Cowford Properties maximizes 150H + 60M, with 2H + M ≤ 80 staff hours and H + M ≤ 50 cleaning hours.</p>
+      <ol class="example-steps"><li>The corners are (0, 0), (40, 0), (30, 20), and (0, 50).</li><li>They earn $0, $6,000, $5,700, and $3,000.</li><li>The best corner is (40, 0). It uses all 80 staff hours.</li><li>Ten cleaning hours are left over, so more cleaning hours are worth nothing. More staff hours would help.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">The four corners of the region are below. Which one earns the most?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="20,0" aria-pressed="false">(20, 0): all residential</button>
+      <button type="button" class="btn ghost" data-guess="0,18" aria-pressed="false">(0, 18): all commercial</button>
+      <button type="button" class="btn ghost" data-guess="mix" aria-pressed="false">(13.33, 10): a mix</button>
+      <button type="button" class="btn ghost" data-guess="0,0" aria-pressed="false">(0, 0): no routes</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to open the graph.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Change one number at a time</h2>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <p class="actions"><button type="button" class="btn ghost" id="reset">Reset to the Cowford numbers</button></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <h3 id="gt">The feasible region</h3>
+      <svg class="chart" id="chart" role="img" aria-labelledby="gt chartNote"></svg>
+      <p class="fine" id="chartNote"></p>
+      <div class="table-wrap"><table id="corners"></table></div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Predict each answer. Then use the sliders to check, and open the explanation.</p>
+      <ol>
+        <li>Add 10 driver-hours. Then reset and add 600 cubic feet. Which helps more?
+          <details><summary>Explain</summary><p>Ten more hours raise the best plan by $933.33 a week. Another 600 cubic feet raise it by $466.67. The better buy also depends on what each one costs.</p></details></li>
+        <li>Reset. Raise what a residential route earns. When does the best corner move?
+          <details><summary>Explain</summary><p>Above $840. Then a residential route earns more than one and a half times what a commercial route earns, and (20, 0) becomes the best corner. The region never changed. Only the value of each corner did.</p></details></li>
+        <li>Reset. Keep adding cargo space. When does it stop helping?
+          <details><summary>Explain</summary><p>At 5,400 cubic feet. The best plan is then 30 residential routes, and driver-hours are the only limit. Extra space past that point is slack.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>CFO Damar Okoye can fund one request. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"Logistics should ask for more ___, because at the best plan ___. Each extra ___ adds about ___ a week. I would check ___ before we spend the money."</p>
+    </section>
+  </div>
+  <p class="actions"><a class="btn ghost" href="../weeks/w03/">Back to Week 3</a> <a class="btn ghost" href="../weeks/w03/recap/">Week 3 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
+</html>

@@ -62,3 +62,13 @@ input[type="number"] { font: inherit; padding: 8px 10px; border: 1px solid var(-
 body:has(main.lab) .site-header { padding-bottom: 22px; }
 
 .lab .btn[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Weeks 2 and 3 labs */
+.rule-q { margin: 0 0 18px; }
+.use-bar { margin: 14px 0; }
+.use-bar p { margin: 0 0 6px; }
+.use-bar .track { height: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow: hidden; }
+.use-bar .track span { display: block; height: 100%; background: var(--action); }
+.use-bar .track .over { background: repeating-linear-gradient(45deg, #b3261e 0 8px, #7d1a15 8px 16px); }
+.lab .check { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; }
+.lab .check input { width: 22px; height: 22px; min-height: 0; flex: none; }

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 2 Route Mix Lab | MAN 4550</title>
+  <meta name="description" content="Write a linear program for Cowford Logistics, then test route plans against its limits.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w02/">Week 2</a></nav>
+  <p class="kicker">W2.E · Interactive lab · Ungraded</p>
+  <h1>Route Mix Lab</h1>
+  <p class="sub">Write each rule, then find out which plans can work. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 2 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">How many residential and commercial routes should Logistics plan each week, and how can you show that the plan will work?</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Per route</th><th scope="col">Residential (R)</th><th scope="col">Commercial (C)</th><th scope="col">Available</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Contribution</th><td class="num">$420</td><td class="num">$560</td><td></td></tr>
+        <tr><th scope="row">Driver-hours</th><td class="num">3</td><td class="num">5</td><td class="num">90</td></tr>
+        <tr><th scope="row">Cargo (cubic feet)</th><td class="num">180</td><td class="num">120</td><td class="num">3,600</td></tr>
+      </tbody></table></div>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different decision: Cowford Properties sells H hall hours and M meeting-room hours each week. A hall hour earns $150 and a meeting-room hour earns $60. Staff hours are limited to 80.</p>
+      <ol class="example-steps"><li>Objective: maximize 150H + 60M.</li><li>Each hall hour takes 2 staff hours, and each room hour takes 1: 2H + M ≤ 80.</li><li>Test H = 25, M = 20: 2(25) + 20 = 70, which is within 80. The plan is feasible.</li><li>It earns 150(25) + 60(20) = $4,950.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Write the model</h2>
+    <div class="rule-q" id="q-obj"><p id="q-obj-p"><strong>Logistics wants the highest weekly contribution. Which objective says that?</strong></p><div class="scenario-pick" role="group" aria-labelledby="q-obj-p"><button type="button" class="btn ghost" aria-pressed="false" data-ok="0" data-say="That adds up driver-hours. The objective should add up dollars.">Maximize 3R + 5C</button><button type="button" class="btn ghost" aria-pressed="false" data-ok="1" data-say="Each route is multiplied by what it earns, and the total is dollars a week.">Maximize 420R + 560C</button><button type="button" class="btn ghost" aria-pressed="false" data-ok="0" data-say="The dollars are right, but Logistics wants more contribution, not less.">Minimize 420R + 560C</button></div><div class="result" aria-live="polite" hidden></div></div>
+    <div class="rule-q" id="q-hrs"><p id="q-hrs-p"><strong>Which line limits driver-hours?</strong></p><div class="scenario-pick" role="group" aria-labelledby="q-hrs-p"><button type="button" class="btn ghost" aria-pressed="false" data-ok="0" data-say="That requires at least 90 hours. Ninety is the most Logistics has.">3R + 5C ≥ 90</button><button type="button" class="btn ghost" aria-pressed="false" data-ok="0" data-say="The hours are swapped. A residential route takes 3 hours, and a commercial route takes 5.">5R + 3C ≤ 90</button><button type="button" class="btn ghost" aria-pressed="false" data-ok="1" data-say="Hours used by both kinds of routes cannot be more than 90.">3R + 5C ≤ 90</button></div><div class="result" aria-live="polite" hidden></div></div>
+    <div class="rule-q" id="q-cgo"><p id="q-cgo-p"><strong>Which line limits cargo space?</strong></p><div class="scenario-pick" role="group" aria-labelledby="q-cgo-p"><button type="button" class="btn ghost" aria-pressed="false" data-ok="1" data-say="Cubic feet used by both kinds of routes cannot be more than 3,600.">180R + 120C ≤ 3,600</button><button type="button" class="btn ghost" aria-pressed="false" data-ok="0" data-say="The left side is cubic feet, but 90 is driver-hours. The units do not match.">180R + 120C ≤ 90</button><button type="button" class="btn ghost" aria-pressed="false" data-ok="0" data-say="That charges every route 300 cubic feet. Each kind of route uses a different amount.">300(R + C) ≤ 3,600</button></div><div class="result" aria-live="polite" hidden></div></div>
+  </section>
+  <section class="panel" aria-labelledby="p2">
+    <h2 id="p2">2. Predict</h2>
+    <p id="predict-q">A dispatcher suggests 16 residential and 8 commercial routes. Will the plan work?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="yes" aria-pressed="false">Yes, it works</button>
+      <button type="button" class="btn ghost" data-guess="hours" aria-pressed="false">No, not enough hours</button>
+      <button type="button" class="btn ghost" data-guess="cargo" aria-pressed="false">No, not enough cargo space</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to open the plan tester.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your own plans</h2>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <p><label class="check"><input type="checkbox" id="contract"> Add a contract: at least 8 residential routes a week (R ≥ 8)</label></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <div id="bars"></div>
+      <p id="best" class="fine"></p>
+    </section>
+    <section class="panel" aria-labelledby="p4">
+      <h2 id="p4">4. Test your thinking</h2>
+      <p>Predict each answer. Then use the tester to check, and open the explanation.</p>
+      <ol>
+        <li>Find a plan that works and earns more than $10,500.
+          <details><summary>Explain</summary><p>One is 12 residential and 10 commercial routes. It uses 86 hours and 3,360 cubic feet, and it earns $10,640. Others work too. Week 3 shows how to find the best one.</p></details></li>
+        <li>Run only commercial routes. How many fit, and which limit stops you?
+          <details><summary>Explain</summary><p>Eighteen. They use all 90 driver-hours. Cargo space has 1,440 cubic feet left over, so driver-hours are binding.</p></details></li>
+        <li>Turn on the contract. Does the plan with 18 commercial routes still work?
+          <details><summary>Explain</summary><p>No. It has no residential routes, and the contract requires at least 8. A new rule can rule out a plan that worked before.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p5">
+      <h2 id="p5">5. Make a recommendation</h2>
+      <p>Choose a plan you would show CFO Damar Okoye. Say it out loud, with the numbers that show it works. Be ready to defend it when we meet. There is nothing to type or submit.</p>
+      <p class="starter">"Next week, run ___ residential and ___ commercial routes. The plan uses ___ of 90 hours and ___ of 3,600 cubic feet. It earns ___. One thing the model leaves out is ___."</p>
+    </section>
+  </div>
+  <p class="actions"><a class="btn ghost" href="../weeks/w02/">Back to Week 2</a> <a class="btn ghost" href="../weeks/w02/recap/">Week 2 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
+</html>
