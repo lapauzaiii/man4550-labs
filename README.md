@@ -10,9 +10,13 @@ tracks. AI assignments and transcript submissions are retired.
 
 | Week | Stable Route | Experience |
 | --- | --- | --- |
-| 5 | `week5/` | Sensitivity: Logistics introduction and PS staffing |
-| 6 | `week6/` | Integer programming; existing W6.D solver remains available |
-| 7 | `week7/` | Midterm practice; redirects to the preserved `midterm-prep/` route |
+| 1 | `week1/` | Break-Even Lab |
+| 2 | `week2/` | Route Mix Lab |
+| 3 | `week3/` | Feasible Region Lab |
+| 4 | `week4/` | Solver Setup Lab: Professional Services staffing |
+| 5 | `week5/` | Sensitivity Lab: what extra staff hours are worth |
+| 6 | `week6/` | Portfolio Lab: Logistics equipment packages; the older `week6/w6d-cowford-properties-solver.html` stays at its address |
+| 7 | `week7/` | Midterm Practice, 52 questions; `midterm-prep/` redirects here |
 | 8 | `week8/` | Transportation and transshipment |
 | 9 | `week9/` | Properties renovation: editable activity network and schedule |
 | 10 | `week10/` | Verified Logistics PERT network and beta-PERT simulation |
@@ -24,8 +28,11 @@ tracks. AI assignments and transcript submissions are retired.
 
 Every hosted lab includes shared Cowford navigation. Earlier URLs, including
 version query strings and `week6/w6d-cowford-properties-solver.html`, remain valid.
-Weeks 1-4 have no hosted lab routes in this repository; navigation lists the
-available hosted sequence rather than creating empty destinations.
+Weeks 1-7 use the Spring 2027 design (`styles/course.css`, `styles/lab.css`). The
+Fall 2026 versions of Weeks 5-7 are kept in `archive/fall-2026/`.
+
+Week pages, class decks, and recaps are generated. Edit `content/wNN.md`, then run
+`node tools/build-weeks.mjs`. The build stops if a page holds instructor-only text.
 
 ### Numerical Contracts
 
@@ -59,7 +66,7 @@ declare their topic and week. Vendored jStat 1.9.6 supplies QR least squares,
 distribution functions, and inferential statistics; its MIT license is included
 in `assets/vendor/jstat-LICENSE`. All runtime assets are local to the repository.
 
-Run numerical contracts with `node tests/models.test.js`. Run browser checks
+Run numerical contracts with `node tests/models.test.js` and `node --test tests/*.test.cjs`. Run browser checks
 with `node tests/browser.cjs` in an environment with Playwright and Chromium;
 optional `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` select installed runtimes.
 Browser checks use an ephemeral local server and verify interactions, routes,
@@ -73,13 +80,6 @@ tracks into a student-facing module.
 
 ## Current Labs
 
-- Week 5.E: Interactive Sensitivity Lab (`week5/`)
-  - Logistics concept-intro pane
-  - Professional Services staffing sensitivity pane
-- Week 6.E: Interactive Integer Programming Lab (`week6/`)
-  - Cowford Fleet Ventures practice entity
-  - Binary equipment package selection
-  - Greedy heuristic and LP relaxation comparison
 - Week 8.E: Cowford Logistics Network Lab (`week8/`)
   - Transportation and transshipment network optimization
   - Cheapest-lane heuristic comparison
@@ -93,18 +93,6 @@ After GitHub Pages is enabled for this repository, the public site should be ava
 https://lapauzaiii.github.io/man4550-labs/
 ```
 
-The Week 5.E lab should be available at:
-
-```text
-https://lapauzaiii.github.io/man4550-labs/week5/
-```
-
-The Week 6.E lab should be available at:
-
-```text
-https://lapauzaiii.github.io/man4550-labs/week6/
-```
-
 The Week 8.E lab should be available at:
 
 ```text
@@ -114,32 +102,6 @@ https://lapauzaiii.github.io/man4550-labs/week8/
 ## Canvas Embed Code
 
 Use the corresponding iframe on the Canvas page after GitHub Pages finishes deploying.
-
-Week 5.E:
-
-```html
-<div style="width:100%;overflow:hidden;">
-  <iframe
-    src="https://lapauzaiii.github.io/man4550-labs/week5/"
-    style="width:100%;min-height:1200px;border:none;"
-    loading="lazy"
-    allowfullscreen>
-  </iframe>
-</div>
-```
-
-Week 6.E:
-
-```html
-<div style="width:100%;overflow:hidden;">
-  <iframe
-    src="https://lapauzaiii.github.io/man4550-labs/week6/?v=w6e2"
-    style="width:100%;min-height:1200px;border:none;"
-    loading="lazy"
-    allowfullscreen>
-  </iframe>
-</div>
-```
 
 Week 8.E:
 
@@ -166,13 +128,8 @@ man4550-labs/
 │   ├── js/
 │   │   └── man4550.js
 │   └── img/
-├── week5/
-│   ├── index.html              ← W5.E Interactive Sensitivity Lab
-│   └── assets/
-├── week6/
-│   ├── index.html              ← W6.E Interactive Integer Programming Lab
-│   └── assets/
-├── week7/
+├── week1/ … week7/            ← Spring 2027 labs (index.html, app.js, model.js)
+├── archive/fall-2026/          ← Fall 2026 versions of Weeks 5 to 7
 ├── week8/
 │   └── index.html              ← W8.E Cowford Logistics Network Lab
 └── shared/
