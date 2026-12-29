@@ -81,3 +81,4 @@ body:has(main.lab) .site-header { padding-bottom: 22px; }
 .practice-q { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 18px 0; min-width: 0; }
 .practice-q legend { font-weight: 700; padding: 0 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.result + h3 { margin-top: 22px; }

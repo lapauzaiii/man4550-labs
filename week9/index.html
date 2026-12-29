@@ -1,27 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>W9.E - Cowford Building Renovation Schedule</title>
-    <link rel="stylesheet" href="../assets/css/cowford.css" />
-    <script defer src="../assets/vendor/jstat.min.js"></script>
-    <script defer src="../assets/js/models.js"></script>
-    <script defer src="../assets/js/cowford-nav.js"></script>
-    <script defer src="../assets/js/labs.js"></script>
-  </head>
-  <body data-week="9">
-    <main class="cf-main">
-      <header class="cf-head">
-        <p class="cf-kicker">Cowford Properties / W9.E</p>
-        <h1>Building Renovation Schedule</h1>
-        <p class="cf-muted">
-          Build the network, identify the longest path, and test whether a delay
-          changes the handover date.
-        </p>
-      </header>
-      <div id="lab"></div>
-      <noscript>This interactive lab requires JavaScript.</noscript>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 9 Project Schedule Lab | MAN 4550</title>
+  <meta name="description" content="Find the critical path of a renovation, then buy time where it counts.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w09/">Week 9</a></nav>
+  <p class="kicker">W9.E · Interactive lab · Ungraded</p>
+  <h1>Project Schedule Lab</h1>
+  <p class="sub">Spend money only where it moves the finish date. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 9 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">A tenant needs a renovated office in 14 weeks. The plan takes 16. Which activities should Properties pay to speed up?</p>
+    <p>Each activity can start only when the ones it waits for are finished. "Cost to save a week" is what a faster crew or delivery would cost.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Activity</th><th scope="col">Waits for</th><th scope="col">Weeks</th><th scope="col">Cost to save a week</th><th scope="col">Most weeks you can save</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A Get permits</th><td class="num"></td><td class="num">3</td><td class="num">$5K</td><td class="num">1</td></tr>
+        <tr><th scope="row">B Demolition</th><td class="num">A</td><td class="num">2</td><td class="num"></td><td class="num"></td></tr>
+        <tr><th scope="row">C Electrical work</th><td class="num">B</td><td class="num">4</td><td class="num">$3K</td><td class="num">2</td></tr>
+        <tr><th scope="row">D Plumbing</th><td class="num">B</td><td class="num">3</td><td class="num">$2.5K</td><td class="num">1</td></tr>
+        <tr><th scope="row">E Order fixtures</th><td class="num">A</td><td class="num">6</td><td class="num">$1K</td><td class="num">2</td></tr>
+        <tr><th scope="row">F Walls and finishes</th><td class="num">C, D</td><td class="num">4</td><td class="num">$4K</td><td class="num">2</td></tr>
+        <tr><th scope="row">G Install fixtures</th><td class="num">E, F</td><td class="num">2</td><td class="num">$6K</td><td class="num">1</td></tr>
+        <tr><th scope="row">H Final inspection</th><td class="num">G</td><td class="num">1</td><td class="num"></td><td class="num"></td></tr>
+      </tbody></table></div>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different project: a dinner has two parts. The roast takes 3 hours. The rice takes 1 hour. Both start at noon, and dinner needs both.</p>
+      <ol class="example-steps"><li>The roast is the longer path, so dinner is at 3:00.</li><li>The rice has 2 hours of slack.</li><li>Faster rice changes nothing.</li><li>A smaller roast that takes 2.5 hours moves dinner to 2:30.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">Ordering the fixtures (E) is the cheapest activity to speed up, at $1K a week. What happens if you save two weeks there?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="two" aria-pressed="false">The project finishes two weeks sooner</button>
+      <button type="button" class="btn ghost" data-guess="one" aria-pressed="false">The project finishes one week sooner</button>
+      <button type="button" class="btn ghost" data-guess="none" aria-pressed="false">Nothing changes</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to continue.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Buy time</h2>
+      <p>Choose how many weeks to save on each activity. Try to reach 14 weeks for the lowest cost.</p>
+      <div class="grid-3 solver" id="cuts"></div>
+      <p class="actions"><button type="button" class="btn ghost" id="reset">Reset</button></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <h3 id="gt">The schedule</h3>
+      <svg class="chart" id="chart" role="img" aria-labelledby="gt chartNote"></svg>
+      <p class="fine" id="chartNote"></p>
+      <div class="table-wrap"><table id="acts"></table></div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Predict each answer. Then use the menus to check, and open the explanation.</p>
+      <ol>
+        <li>Save two weeks on C and nothing else. How long is the project?
+          <details><summary>Explain</summary><p>15 weeks. After one week, the path through D is just as long. The second week on C costs $3K and saves nothing.</p></details></li>
+        <li>What is the lowest cost of reaching 14 weeks?
+          <details><summary>Explain</summary><p>$7K. Save a week on C for $3K, and then a week on F for $4K. F is on both long paths, so one week there shortens both. C and D together would cost $5.5K for the second week.</p></details></li>
+        <li>What is the lowest cost of reaching 13 weeks?
+          <details><summary>Explain</summary><p>$11K: one week on C and two weeks on F. The third week costs another $4K, the same as the second.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>The tenant will pay $9K for an office that is ready in 14 weeks. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"To finish in 14 weeks, pay to speed up ___ and ___. The total is $___K. We should not pay to speed up ___, because it has ___ weeks of slack. The activity to watch next is ___."</p>
+    </section>
+  </div>
+
+  <p class="actions"><a class="btn ghost" href="../weeks/w09/">Back to Week 9</a> <a class="btn ghost" href="../weeks/w09/recap/">Week 9 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
 </html>

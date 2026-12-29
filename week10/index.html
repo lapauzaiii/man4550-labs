@@ -1,27 +1,78 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>W10.E - Cowford Warehouse Schedule Risk</title>
-    <link rel="stylesheet" href="../assets/css/cowford.css" />
-    <script defer src="../assets/vendor/jstat.min.js"></script>
-    <script defer src="../assets/js/models.js"></script>
-    <script defer src="../assets/js/cowford-nav.js"></script>
-    <script defer src="../assets/js/labs.js"></script>
-  </head>
-  <body data-week="10">
-    <main class="cf-main">
-      <header class="cf-head">
-        <p class="cf-kicker">Cowford Logistics / W10.E</p>
-        <h1>Warehouse Schedule Risk</h1>
-        <p class="cf-muted">
-          Compare the verified PERT result with simulated completion times
-          before committing to a deadline.
-        </p>
-      </header>
-      <div id="lab"></div>
-      <noscript>This interactive lab requires JavaScript.</noscript>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 10 Promise Date Lab | MAN 4550</title>
+  <meta name="description" content="Choose a finish date for the warehouse, and see how often you would keep the promise.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/course.css">
+  <link rel="stylesheet" href="../styles/lab.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lab</a>
+<header class="site-header">
+  <nav class="crumbs" aria-label="Course"><a href="../weeks/w10/">Week 10</a></nav>
+  <p class="kicker">W10.E · Interactive lab · Ungraded</p>
+  <h1>Promise Date Lab</h1>
+  <p class="sub">See how often a promise holds. Nothing is saved or submitted.</p>
+</header>
+<main id="main" class="hub lab">
+  <noscript><p class="panel">This lab needs JavaScript. The Week 10 Recap has the same ideas.</p></noscript>
+  <section class="panel business-q" aria-labelledby="bq">
+    <h2 id="bq">The business question</h2>
+    <p class="q-big">What finish date should Logistics promise for the warehouse?</p>
+    <p>The expansion should take <strong>18.67 weeks</strong>, with a standard deviation of <strong>1.22 weeks</strong>. Professional Services has a client who needs the space by the end of <strong>week 20</strong>. If the space is late, the client is lost.</p>
+    <p>Climate control (activity G) is critical, and it is the least certain. It takes 3 weeks at best, 4 most likely, and 8 at worst.</p>
+    <details class="example"><summary>Show me a worked example</summary>
+      <p>A different project: a store remodel should take 30 days, with a standard deviation of 4 days. The owner wants to promise day 36.</p>
+      <ol class="example-steps"><li>Z = (36 − 30) ÷ 4 = 1.5.</li><li>Z = 1.5 gives about a 93% chance.</li><li>About 1 time in 14, the store would open late.</li><li>For a 98% chance, use Z = 2 and promise day 38.</li></ol></details>
+  </section>
+  <section class="panel" aria-labelledby="p1">
+    <h2 id="p1">1. Predict</h2>
+    <p id="predict-q">You promise the expected date, 18.67 weeks. How often will you keep the promise?</p>
+    <div class="scenario-pick" role="group" aria-labelledby="predict-q">
+      <button type="button" class="btn ghost" data-guess="90" aria-pressed="false">About 90% of the time</button>
+      <button type="button" class="btn ghost" data-guess="75" aria-pressed="false">About 75% of the time</button>
+      <button type="button" class="btn ghost" data-guess="50" aria-pressed="false">About half the time</button>
+    </div>
+    <div class="result" id="predict-out" aria-live="polite"><p>Choose one to continue.</p></div>
+  </section>
+  <div id="explore" hidden>
+    <section class="panel" aria-labelledby="p2">
+      <h2 id="p2">2. Choose a date</h2>
+      <div class="grid-3 sliders" id="sliders"></div>
+      <p class="actions"><button type="button" class="btn" id="run">Run the project 5,000 times</button> <button type="button" class="btn ghost" id="reset">Reset</button></p>
+      <div class="result" id="verdict" aria-live="polite"></div>
+      <div id="sim" hidden>
+        <h3 id="gt">5,000 possible finish dates</h3>
+        <svg class="chart" id="chart" role="img" aria-labelledby="gt chartNote"></svg>
+        <p class="fine" id="chartNote"></p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="p3">
+      <h2 id="p3">3. Test your thinking</h2>
+      <p>Predict each answer. Then use the sliders to check, and open the explanation.</p>
+      <ol>
+        <li>What is the earliest date you can promise and be at least 90% sure, by the formula?
+          <details><summary>Explain</summary><p>Week 20.3 on this slider. The formula gives 18.67 + 1.28(1.22) = 20.23. Week 20.2 falls just short of 90%.</p></details></li>
+        <li>Set the promise to week 20, and run the project 5,000 times. Why is the simulated chance lower than the formula?
+          <details><summary>Explain</summary><p>The formula follows one path. In more than 1 run in 5, electrical work (D) runs long and becomes critical. The simulation counts those runs, so its answer is about 3 points lower.</p></details></li>
+        <li>Keep week 20. Cut the worst case for G from 8 weeks to 6. What improves?
+          <details><summary>Explain</summary><p>Both parts of Z. The expected finish moves up to 18.33 weeks, and the standard deviation falls to 1.03. The chance rises from 86% to about 95%.</p></details></li>
+      </ol>
+    </section>
+    <section class="panel recommend" aria-labelledby="p4">
+      <h2 id="p4">4. Make a recommendation</h2>
+      <p>CFO Damar Okoye will repeat your answer to the client. Prepare your answer out loud, and be ready to defend it in class. There is nothing to type or submit.</p>
+      <p class="starter">"Promise the end of week ___. We have about a ___% chance of keeping that date. If we miss it, ___. The main risk is ___, and we can lower it by ___. Our estimate may be a little too hopeful, because ___."</p>
+    </section>
+  </div>
+
+  <p class="actions"><a class="btn ghost" href="../weeks/w10/">Back to Week 10</a> <a class="btn ghost" href="../weeks/w10/recap/">Week 10 Recap</a></p>
+</main>
+<footer class="site-footer"><p>MAN 4550 Introduction to Management Science · Cowford Holdings is a fictional company used for teaching.</p></footer>
+</body>
 </html>
