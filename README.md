@@ -6,7 +6,7 @@ Interactive lab pages for MAN4550: Introduction to Management Science.
 
 Student-facing, buildless HTML tools hosted from `main` on GitHub Pages. The
 Notion planner holds the corresponding lab specifications and instructor talk
-tracks. AI assignments and transcript submissions are retired.
+tracks. The AI Projection Project (Weeks 11 to 14) lives in Canvas, not on this site.
 
 | Week | Stable Route | Experience |
 | --- | --- | --- |
